@@ -57,6 +57,11 @@ for key in [bb, b.lower(), c.lower(), "#ak_step1_v12::#sketchypharm",
 check(idx.leaves[bb] > 50, "leaves")
 check(counts.prettify("05_Ethanol_Metabolism:_Pathway") == "05 Ethanol Metabolism: Pathway", "prettify")
 check(counts.root_label("#AK_Step1_v12") == "Step 1", counts.root_label("#AK_Step1_v12"))
+check(counts.root_label("#AK_Library_v12") == "AnKing Library", counts.root_label("#AK_Library_v12"))
+order_idx = counts.TagIndex(mode="new")
+order_idx.children[""] = ["#ak_step1_v12", "#ak_library_v12", "#other", "#ak_step2_v12"]
+check(counts.resource_roots(order_idx, ["#AK_Library*", "#AK_Step*"])
+      == ["#ak_library_v12", "#ak_step1_v12", "#ak_step2_v12"], "library listed first")
 is_root = counts.root_matcher(["#AK_Step*"])
 check(counts.short_path(b, is_root, True) == "Step 1 › B&B › Neuro › Nervous System Structures",
       counts.short_path(b, is_root, True))
@@ -120,6 +125,6 @@ check("2/2 checked off" in html, "checked-off topics stay in the day's plan")
 mw.addonManager.cfg = {"card_limit": "lots", "resource_roots": "nope"}
 from tq.config import get_config
 cfg = get_config()
-check(cfg["card_limit"] == 150 and cfg["resource_roots"] == ["#AK_Step*"], "config defaults")
+check(cfg["card_limit"] == 150 and cfg["resource_roots"] == ["#AK_Library*", "#AK_Step*"], "config defaults")
 
 print(f"\nALL {ok} CHECKS PASSED")

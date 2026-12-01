@@ -59,7 +59,7 @@ check(mw.addonManager.open_config is ui.open_settings, "Config button opens Sett
 check("openSettings" not in call("boot"), "the window doesn't open Settings itself")
 
 s = call("settings")["settings"]
-check(s["cardLimit"] == 150 and s["countMode"] == "new" and s["resourceRoots"] == ["#AK_Step*"], s)
+check(s["cardLimit"] == 150 and s["countMode"] == "new" and s["resourceRoots"] == ["#AK_Library*", "#AK_Step*"], s)
 check(s["defaults"]["cardLimit"] == 150 and s["defaults"]["shortcut"] == "Ctrl+Shift+S", s["defaults"])
 check(s["colorSyncAvailable"] is True and s["colors"]["queued"] == "#ff9300", "colours")
 check(s["size"] == 100 and s["defaults"]["size"] == 100, "the window's size, 100% to start")

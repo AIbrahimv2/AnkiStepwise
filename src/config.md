@@ -23,8 +23,10 @@ collection.
 - `unsuspend_on_complete` — unsuspend a topic's cards when you mark it
   completed (default `true`).
 - `resource_roots` — top-level tags whose children are listed as resources.
-  Wildcards are allowed. The default, `["#AK_Step*"]`, lists `B&B`, `Bootcamp`,
-  `Pixorize`, … from the AnKing Step 1/2/3 decks. Other top-level tags appear
+  Wildcards are allowed. The default, `["#AK_Library*", "#AK_Step*"]`, lists
+  AnKing's Library (one subject tree shared by Step 1, 2 and 3) first, then
+  `B&B`, `Bootcamp`, `Pixorize`, … from the AnKing Step 1/2/3 decks. Roots are
+  listed in the order of these patterns. Other top-level tags appear
   under **Other tags**.
 - `pinned_resources` — full tag names shown first, marked with ★. Right-click a
   resource → **Pin to top** to change this from the window.

@@ -37,10 +37,15 @@ print(f"{n} tags match Anki's searches")
 # v3: the meter counts new cards; v2's automatic switch to "suspended" is undone once,
 # an old config keeps "new", and a choice made afterwards sticks
 mw.addonManager.cfg = {"count_mode": "new", "card_limit": 150}
-assert get_config()["count_mode"] == "new" and mw.addonManager.cfg["config_version"] == 3
+assert get_config()["count_mode"] == "new" and mw.addonManager.cfg["config_version"] == 4
 mw.addonManager.cfg = {"count_mode": "suspended", "card_limit": 150, "config_version": 2}
-assert get_config()["count_mode"] == "new" and mw.addonManager.cfg["config_version"] == 3
+assert get_config()["count_mode"] == "new" and mw.addonManager.cfg["config_version"] == 4
 mw.addonManager.cfg["count_mode"] = "suspended"
 assert get_config()["count_mode"] == "suspended", "explicit choice after migration is kept"
+# v4: #AK_Library* goes above an existing root list, once
+mw.addonManager.cfg = {"resource_roots": ["#AK_Step*", "#Mine"], "config_version": 3}
+assert get_config()["resource_roots"] == ["#AK_Library*", "#AK_Step*", "#Mine"]
+mw.addonManager.cfg["resource_roots"] = ["#AK_Step*"]
+assert get_config()["resource_roots"] == ["#AK_Step*"], "removing it afterwards sticks"
 print("config migration OK")
 print("BURIED BREAKDOWN MATCHES")

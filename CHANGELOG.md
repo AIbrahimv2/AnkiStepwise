@@ -3,6 +3,14 @@
 All notable changes to this project are documented here. The format is based on
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [Unreleased]
+
+### Added
+
+- AnKing's new **#AK_Library** tag, which sorts the cards of Step 1, 2 and 3
+  into one set of subjects, is listed as **AnKing Library** at the top, above
+  the steps. Existing settings pick it up automatically.
+
 ## [1.6.0] - 2026-11-23
 
 ### Changed

@@ -195,6 +195,8 @@ def short_name(component: str) -> str:
 def root_label(root: str) -> str:
     """Short name for a resource root: `#AK_Step1_v12` -> `Step 1`."""
     s = root.lstrip("#")
+    if re.match(r"^AK_Library(_v\d+)?$", s, flags=re.I):
+        return "AnKing Library"
     s = re.sub(r"^AK_", "", s, flags=re.I)
     s = re.sub(r"_v\d+$", "", s, flags=re.I)
     s = re.sub(r"(?<=[A-Za-z])(?=\d)", " ", s)
@@ -446,9 +448,16 @@ def root_matcher(patterns: list[str]):
 
 
 def resource_roots(idx: TagIndex, patterns: list[str]) -> list[str]:
-    """Top-level tags (lower-case keys) whose children are shown as resources."""
-    is_root = root_matcher(patterns)
-    return [k for k in idx.kids("") if is_root(k)]
+    """Top-level tags (lower-case keys) whose children are shown as resources,
+    in the order of the patterns that match them (so `#AK_Library*` listed
+    first comes before the steps)."""
+    pats = [p.lower() for p in patterns if isinstance(p, str) and p.strip()]
+
+    def rank(tag: str) -> int:
+        return next((i for i, p in enumerate(pats) if fnmatch.fnmatchcase(tag.lower(), p)), -1)
+
+    found = [(rank(k), n, k) for n, k in enumerate(idx.kids(""))]
+    return [k for r, _n, k in sorted(found) if r >= 0]
 
 
 def display_parts(tag: str, is_root) -> tuple[str | None, list[str]]:

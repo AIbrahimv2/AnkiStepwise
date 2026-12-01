@@ -356,7 +356,7 @@ sections = kwait("[...document.querySelectorAll('.kit-hosted .set-section h3')].
 assert sections == "Daily plan,Tag tree,Window,Anki,Colours", f"Stepwise's own Settings, in the kit's window: {sections}"
 assert kjs("[...document.querySelectorAll('.kit-nav [role=tab]')].map(b => b.textContent.trim() + (b.getAttribute('aria-selected') === 'true' ? '*' : '')).join()") \
     == "What's new,About,Settings*", "as a tab beside What's new and About"
-matches = kwait("(document.querySelector('.kit-hosted .root-matches') || {}).textContent || null")
+matches = kwait("(document.querySelector('.kit-hosted .root-matches:not(.none)') || {}).textContent || null")
 assert matches and matches.startswith("Matches"), f"patterns preview through the panel's bridge: {matches}"
 width = kjs("getComputedStyle(document.querySelector('.kit-hosted input[aria-label=\"Daily limit\"]')).width")
 assert width == "84px", f"Stepwise's own styles, not the schema rows' ({width})"

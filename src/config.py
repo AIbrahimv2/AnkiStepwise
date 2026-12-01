@@ -16,7 +16,7 @@ DEFAULTS: dict = {
     "card_limit": 150,
     "count_mode": "new",
     "unsuspend_on_complete": True,
-    "resource_roots": ["#AK_Step*"],
+    "resource_roots": ["#AK_Library*", "#AK_Step*"],
     "pinned_resources": [],
     "hide_completed": False,
     "search_scope": "all",
@@ -29,7 +29,7 @@ DEFAULTS: dict = {
     # How big the window draws (Cmd+= / Cmd+-, the kit's zoom.py).
     "zoom_percent": 100,
     "import_offered": False,
-    "config_version": 3,
+    "config_version": 4,
 }
 
 
@@ -111,6 +111,15 @@ def _migrate(cfg: dict) -> dict:
         if version == 2 and cfg.get("count_mode") == "suspended":
             cfg["count_mode"] = "new"
         cfg["config_version"] = 3
+        mw.addonManager.writeConfig(ADDON, cfg)
+    # v4: AnKing's #AK_Library tag (one subject tree for all steps) is a
+    # resource root, listed above the steps.
+    if cfg.get("config_version", 1) < 4:
+        roots = cfg.get("resource_roots")
+        if isinstance(roots, list) and not any(
+                str(r).lower().startswith("#ak_library") for r in roots):
+            cfg["resource_roots"] = ["#AK_Library*", *roots]
+        cfg["config_version"] = 4
         mw.addonManager.writeConfig(ADDON, cfg)
     return cfg
 

@@ -3,6 +3,7 @@
   "count_mode": "new",
   "unsuspend_on_complete": true,
   "resource_roots": [
+    "#AK_Library*",
     "#AK_Step*"
   ],
   "pinned_resources": [],
@@ -15,5 +16,5 @@
   "later_color": "#af52de",
   "shortcut": "Ctrl+Shift+S",
   "import_offered": false,
-  "config_version": 3
+  "config_version": 4
 }
