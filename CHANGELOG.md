@@ -11,6 +11,11 @@ All notable changes to this project are documented here. The format is based on
   into one set of subjects, is listed as **AnKing Library** at the top, above
   the steps. Existing settings pick it up automatically.
 
+### Changed
+
+- The signature at the end of About is underlined in violet instead of red,
+  to match the add-ons' colours.
+
 ## [1.6.0] - 2026-11-23
 
 ### Changed
