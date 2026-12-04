@@ -59,11 +59,13 @@ cloud sessions. Edit it in the Stepwise repo and push, so both stay current.
   public. A permission check may block `gh repo create` or `gh release create`
   until the user has said so in their own words. If it still blocks, give
   them the exact commands to run.
-- **The user signs in and picks files.** You can't type AnkiWeb passwords, and
-  the built-in browser can't choose a file for an upload. Fill in everything
-  else, then ask the user to sign in in the browser pane and click **Choose
-  File**. Give them the path, and tell them Cmd+Shift+G opens it in the
-  dialog.
+- **Do the AnkiWeb upload yourself, in Chromium** (the Claude in Chrome
+  tools, `mcp__claude-in-chrome__*`), where the user is already signed in to
+  AnkiWeb: attach the package, fill in the form and press **Save**, without
+  handing it to the user (checked 2026-12-04, Skim 1.4.0 and Stepwise
+  1.7.0). The user's go-ahead to release covers the Save. Only signing in
+  stays with the user: you can't type AnkiWeb passwords, so if the page
+  redirects to `/account/login`, ask them to sign in there.
 - **No personal data in anything public.** `src/meta.json` holds the user's own
   settings: it must stay gitignored and out of the package. Collection
   snapshots for tests stay in gitignored folders (Stepwise: `tests/fixture/`).
@@ -114,7 +116,7 @@ python3 $R/release.py ~/Projects/anki/<repo> --uploaded --co-author "..."   # af
 - **AnkiWeb:** it then prints the update page, the package path and the
   Anki version for the form's maximum. From a terminal it opens the page and
   shows the file in Finder, and asks whether to record the upload. Run by
-  you, do the upload with the user as in the AnkiWeb section, then run
+  you, do the upload yourself in Chromium as in the AnkiWeb section, then run
   `--uploaded` once the listing shows today's date.
 - Pass `--co-author` with the trailer from the system prompt when you run it;
   leave it out when the user runs it themselves.
@@ -163,7 +165,7 @@ can't run (a cloud session without the sibling repos, say).
 
 ## AnkiWeb
 
-**The upload stays in the browser, with the user.** Don't script it, even if
+**The upload stays in the browser, driven by you in Chromium.** Don't script it, even if
 asked: AnkiWeb's terms ("Access to the Service") don't allow access from
 browser extensions or other third-party clients. Its staff have said that
 scripts posting to its upload form break them: dae in 2024 on
@@ -182,17 +184,23 @@ no work on it as of 2026-11-17). When it ships, `release.py` can call it.
 | The live listing | `https://ankiweb.net/shared/info/<ID>` |
 | The user's items | `https://ankiweb.net/shared/mine` |
 
-**Flow, in the built-in browser:**
-1. Open the update page. If it redirects to `/account/login`, the pane is
-   signed out: ask the user to sign in there.
-2. Fill in the fields with `form_input`, then read the whole form back with
-   JS. Check the title, tags, support page, versions, description, and the
-   chosen file's name and size against `dist/`.
-3. Ask the user to choose the file. Press **Save** only once they've said to.
-4. Saving lands on `/shared/info/<ID>?cb=…`. There, check the title, the
-   "Supported Anki versions" line, that images loaded (`naturalWidth > 0`),
-   and that links can be clicked.
-5. For a new package (not a description-only edit), record it:
+**Flow, in Chromium (Claude in Chrome):**
+1. Open the update page with `navigate`. If it redirects to
+   `/account/login`, ask the user to sign in there.
+2. Copy `dist/<name>.ankiaddon` into the session's scratchpad first:
+   `file_upload` only takes files the session may read, and refuses the
+   add-on repos' `dist/`. Then `find` the file input and attach the copy
+   with `file_upload` (never click Choose File: its native dialog can't be
+   driven).
+3. Fill in the other fields with `form_input` (the maximum version, see
+   below), then read the whole form back with JS. Check the title, tags,
+   support page, versions, description, and the attached file's name and
+   size (`input[type=file].files[0]`) against `dist/`.
+4. Press **Save** yourself.
+5. Saving lands on `/shared/info/<ID>?cb=…`. There, check the title, the
+   "Supported Anki versions" line and its "(Updated <today>)", that images
+   loaded (`naturalWidth > 0`), and that links can be clicked. Close the tab.
+6. For a new package (not a description-only edit), record it:
    `release.py <repo> --uploaded`.
 
 **Things to know:**
