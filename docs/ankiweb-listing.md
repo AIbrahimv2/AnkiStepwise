@@ -19,7 +19,7 @@ How AnkiWeb's add-on search behaves, tested in November 2026:
 
 ## Package on AnkiWeb
 
-Version 1.6.0, uploaded 2026-11-23. The release script (`release.py --uploaded`
+Version 1.7.0, uploaded 2026-12-03. The release script (`release.py --uploaded`
 in the `anki-addon-release` skill) updates this line after each upload.
 
 ## Supported Anki versions
